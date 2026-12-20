@@ -39,7 +39,8 @@ use SavageSoftware\ToolboxShop\Term;
 
 $shop = new Client(getenv('SHOP_SECRET_KEY'));
 
-// What the channel sells, in the visitor's language (nl, en or it).
+// What the channel sells, with names in the visitor's language when the team has it
+// (any language chosen at Account, such as da); Shop's messages in nl, en or it.
 $offers = $shop->offers('it');
 foreach ($offers->offers as $offer) {
     $year = $offer->priceFor(Term::YEAR);

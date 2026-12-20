@@ -330,6 +330,10 @@ final class ClientTest extends TestCase
         $italian->paymentMethodUrl('s', 'nl');
         self::assertSame('nl', $stub->last()->header('Accept-Language'));
 
+        // Any language of the team, such as Danish (HLP-105).
+        $client->paymentMethodUrl('s', 'da');
+        self::assertSame('da', $stub->last()->header('Accept-Language'));
+
         $client->paymentMethodUrl('s', "it\r\nX-Evil: 1");
         self::assertSame('', $stub->last()->header('Accept-Language'), 'a language HTTP cannot carry is not sent');
 

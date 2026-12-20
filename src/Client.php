@@ -18,9 +18,10 @@ use SavageSoftware\ToolboxShop\Http\Transport;
 /**
  * The client of the storefront API of Shop, with a key of a channel.
  *
- * Every call takes the language of names and messages as its last argument
- * (nl, en or it); without it the client's own language, and without that
- * Shop's: nl. Every call throws an ApiException when the API refuses it,
+ * Every call takes the language of names and messages as its last argument,
+ * such as da; without it the client's own language. The products' names
+ * come in it when the team has it (chosen at Account), otherwise in the
+ * team's main language; Shop's own messages in nl, en or it, otherwise nl. Every call throws an ApiException when the API refuses it,
  * and a TransportException when there is no answer; both are a
  * ShopException.
  */
@@ -46,7 +47,7 @@ final class Client
      *                                  customer's part), shop_pk_… only for what a browser may do
      * @param string         $baseUrl   another Shop, such as a local one: http://127.0.0.1:7901/api/v1
      * @param Transport|null $transport how requests are sent; CurlTransport when null
-     * @param string|null    $language  the language when a call does not ask for one: nl, en or it
+     * @param string|null    $language  the language when a call does not ask for one, such as da
      * @param string|null    $userAgent the storefront's name, put before the client's in the User-Agent
      *
      * @throws InvalidKeyException when $key is no key of a channel
@@ -74,7 +75,7 @@ final class Client
 
     /**
      * A copy of the client whose calls are in $language when they do not ask
-     * for another, such as the visitor's: nl, en or it.
+     * for another, such as the visitor's (any language of the team, such as da).
      */
     public function withLanguage(string $language): self
     {

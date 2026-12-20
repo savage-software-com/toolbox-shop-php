@@ -369,11 +369,17 @@ final class FakeShop implements Transport
         }
     }
 
+    /**
+     * The language of the names the request asks for, as its first tag (da
+     * of da-DK); Dutch without one.
+     */
     private static function language(Request $request): string
     {
-        $language = $request->header('Accept-Language');
+        $first = explode(',', (string) $request->header('Accept-Language'))[0];
+        $tag = strtolower(trim(explode(';', $first)[0]));
+        $language = explode('-', $tag)[0];
 
-        return $language === 'en' || $language === 'it' ? $language : 'nl';
+        return $language !== '' ? $language : 'nl';
     }
 
     /**
